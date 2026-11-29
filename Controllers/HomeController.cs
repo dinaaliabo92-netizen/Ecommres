@@ -12,7 +12,7 @@ namespace Ecomres.Controllers
         {
             _logger = logger;
         }
-
+        [NonAction]
         public IActionResult Index()
         {
             return View();
