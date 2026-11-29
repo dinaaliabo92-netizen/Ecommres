@@ -1,3 +1,5 @@
+using Ecomres.CustomMiddleWares;
+
 namespace Ecomres
 {
     public class Program
@@ -18,6 +20,12 @@ namespace Ecomres
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+            app.UseMiddleware<RequestTimeMiddleware>();
+
+            app.UseStaticFiles();
+            app.MapStaticAssets();
+            app.UseAuthentication();
 
             app.UseHttpsRedirection();
             app.UseRouting();
